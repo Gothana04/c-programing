@@ -1,0 +1,98 @@
+#include <stdio.h>
+#include <string.h>  
+struct Target 
+{    
+ char name[30],ip[20]; 
+ int ports[3], score;
+ };  
+
+struct Target t[3] = {    
+ {"Alpha Server", "192.0.2.10", {80,443,21}, 10},   
+ {"Beta Server", "192.0.2.20", {443,8080,22}, 9},     
+ {"Gamma DB", "192.0.2.30", {3306,22,443}, 13}
+ };  
+
+void report(int i) {    
+ FILE *f = fopen("report.txt", "w");     
+ if(f == NULL) {        
+  printf("File error!\n");         
+  return;     
+}      
+fprintf(f, "Target: %s\nIP: %s\n",             
+   t[i].name, t[i].ip);     
+fprintf(f, "Ports: %d, %d, %d\n",             
+   t[i].ports[0], t[i].ports[1], t[i].ports[2]);     
+fprintf(f, "Risk Score: %d\n", t[i].score);      
+fclose(f);      
+
+
+printf("\nReport generated successfully!\n");     
+printf("Target: %s | Score: %d\n",            
+t[i].name, t[i].score); 
+}  
+
+int main() {     
+ int ch, id;      
+
+do {         
+  printf("\n===== RECON LAB =====\n");         
+  printf("1. View Targets\n2. Simulate Recon\n");         
+  printf("3. Risk Analysis\n4. Generate Report\n5. Exit\n");         
+  printf("Choice: ");         
+  scanf("%d", &ch);          
+
+  if(ch >= 1 && ch <= 4) {             
+    for(int i = 0; i < 3; i++)                 
+      printf("%d. %s\n", i+1, t[i].name);              
+
+
+   printf("Select Target: ");             
+   scanf("%d", &id);              
+  if(id < 1 || id > 3) {                 
+    printf("Invalid target!\n");                 
+    continue;             
+    }             
+    id--;              
+
+
+    if(ch == 1)                 
+      printf("%s | IP: %s\n",                        
+         t[id].name, t[id].ip);              
+
+
+    else if(ch == 2)                 
+      printf("Simulation: %s | Ports: %d %d %d\n",                        
+         t[id].name, t[id].ports[0],                        
+         t[id].ports[1], t[id].ports[2]);              
+
+
+   else if(ch == 3)                 
+      printf("Risk Score: %d | Assessment complete\n",                        
+         t[id].score);              
+   else                 
+      report(id);         
+  }         
+  else if(ch == 5)             
+    printf("Exiting...\n");         
+  else             
+    printf("Invalid choice!\n");      
+
+  } while(ch != 5);      
+
+
+  return 0; 
+}  
+
+
+OUTPUT 
+===== RECON LAB ===== 
+1. View Targets 
+2. Simulate Recon 
+3. Risk Analysis 
+4. Generate Report 
+5. Exit Choice: 1 
+1. Alpha Server 
+2. Beta Server 
+3. Gamma DB 
+Select Target: 1 
+Alpha Server | IP: 192.0.2.10 
